@@ -8,11 +8,18 @@ export type AuthStackParamList = {
 
 export type DiscoverStackParamList = {
   Home: undefined;
-  Details: { mealId: string };
+  Details: RecipeDetailParams;
 };
+
+export type FavouritesStackParamList = {
+  SavedRecipes: undefined;
+  Details: RecipeDetailParams;
+};
+
+type RecipeDetailParams = { mealId: string };
 
 export type AppTabsParamList = {
   Discover: NavigatorScreenParams<DiscoverStackParamList> | undefined;
-  Favourites: undefined;
+  Favourites: NavigatorScreenParams<FavouritesStackParamList> | undefined;
   Profile: undefined;
 };

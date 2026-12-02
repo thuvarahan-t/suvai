@@ -33,10 +33,11 @@ import {
   recipeType,
 } from '../recipeTheme';
 
-type DetailsScreenProps = NativeStackScreenProps<
-  DiscoverStackParamList,
-  'Details'
->;
+type DetailRoute = NativeStackScreenProps<DiscoverStackParamList, 'Details'>;
+type DetailsScreenProps = {
+  route: DetailRoute['route'];
+  navigation: Pick<DetailRoute['navigation'], 'goBack' | 'setOptions'>;
+};
 
 const detailEntrance = FadeInDown.duration(450)
   .easing(recipeMotion.ease)
@@ -50,7 +51,7 @@ const controlEntrance = FadeInDown.duration(recipeMotion.contentDuration)
   .easing(recipeMotion.ease)
   .delay(180);
 
-function RecipeHero({ uri }: { uri: string }) {
+function RecipeHero({ uri, onLoad }: { uri: string; onLoad: () => void }) {
   const scale = useSharedValue<number>(recipeMotion.heroScale);
   const photoStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -64,7 +65,11 @@ function RecipeHero({ uri }: { uri: string }) {
   }, [scale]);
 
   return (
-    <Animated.Image source={{ uri }} style={[styles.heroImage, photoStyle]} />
+    <Animated.Image
+      source={{ uri }}
+      onLoad={onLoad}
+      style={[styles.heroImage, photoStyle]}
+    />
   );
 }
 
@@ -157,7 +162,9 @@ function RecipeContent({ recipe }: { recipe: Recipe }) {
 function RecipeSkeleton() {
   return (
     <View
+      accessible
       accessibilityLabel="Loading recipe"
+      accessibilityLiveRegion="polite"
       accessibilityState={{ busy: true }}
       style={styles.loading}
     >
@@ -190,19 +197,29 @@ function RecipeLoadError({ onRetry }: { onRetry: () => void }) {
 
 export function DetailsScreen({ route, navigation }: DetailsScreenProps) {
   const { top } = useSafeAreaInsets();
+  const [loadedHero, setLoadedHero] = useState<string>();
   const {
     currentData: recipe,
     isFetching,
     isLoading,
     refetch,
   } = useGetRecipeQuery(route.params.mealId);
+  const statusBarStyle = recipe && recipe.id === loadedHero ? 'light' : 'dark';
+
+  useEffect(() => {
+    navigation.setOptions({ statusBarStyle });
+  }, [navigation, statusBarStyle]);
 
   return (
     <Animated.View entering={detailEntrance} style={styles.screen}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.hero}>
           {recipe?.thumbnail ? (
-            <RecipeHero key={recipe.id} uri={recipe.thumbnail} />
+            <RecipeHero
+              key={recipe.id}
+              uri={recipe.thumbnail}
+              onLoad={() => setLoadedHero(recipe.id)}
+            />
           ) : null}
         </View>
         <View style={styles.sheet}>

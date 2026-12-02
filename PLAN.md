@@ -5,7 +5,7 @@
 - [x] Initialize Git and create the public `rasa-recipes` repository. (Git history)
 - [x] Generate the React Native CLI TypeScript app as Suvai. Configure strict checks, ESLint, Prettier, Jest and native libraries. (Code quality)
 - [x] Centralize theme tokens and configure Feather icons. (UI/UX)
-- [ ] Push `main` and push each completed feature group. (Git history)
+- [x] Push `main` and push each completed feature group. (Git history)
 
 ## 2. Core components
 
@@ -13,11 +13,11 @@
 
 ## 3. Navigation
 
-- [ ] Add the separate auth stack, Discover/Favourites/Profile tabs, and a typed Discover-to-Details route with `mealId`. Restore the session before choosing a stack. (Navigation, authentication)
+- [x] Add the separate auth stack, Discover/Favourites/Profile tabs, and a typed Discover-to-Details route with `mealId`. Restore the session before choosing a stack. (Navigation, authentication)
 
 ## 4. Authentication
 
-- [ ] Match Welcome, Login and Register. Add React Hook Form, Zod, DummyJSON login and simulated registration, Keychain session storage and logout. (Authentication, UI/UX)
+- [x] Build Welcome, Login and Register from the supplied design. Add React Hook Form, Zod, DummyJSON login and simulated registration, Keychain session storage and logout. (Authentication, UI/UX)
 
 ## 5. Discover
 
@@ -52,6 +52,7 @@
 - [ ] Add README setup, architecture, state-management rationale, five app screenshots and at least three key decisions. (Git history, README and key decisions)
 - [ ] Add AI_USAGE.md with an accurate account of AI contributions and corrections. (AI disclosure)
 - [ ] Prepare the three-minute demo script and verify the flow for the narrated recording. (Demo video)
+- [ ] Record a narrated demo under three minutes with the app flow and code walkthrough. (Demo video)
 
 ## 13. Android release
 
@@ -73,3 +74,4 @@
 - 2026-12-02 — Added saved recipe rows, accessible removal, swipe gestures and empty-state navigation.
 - 2026-12-02 — Added the account view, favourites shortcut and secure logout.
 - 2026-12-02 — Added React Native Testing Library coverage. The integrated suite includes 16 passing tests.
+- 2026-12-02 — Connected the signed-in and signed-out navigators. Both recipe entry points use the ID-only Details screen and preserve their own back stack.

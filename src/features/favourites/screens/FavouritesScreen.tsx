@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
-import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useFocusEffect } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -9,7 +10,10 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
-import type { AppTabsParamList } from '../../../app/navigation/types';
+import type {
+  AppTabsParamList,
+  FavouritesStackParamList,
+} from '../../../app/navigation/types';
 import { EmptyState } from '../../../components/EmptyState';
 import { Icon } from '../../../components/Icon';
 import { useToast } from '../../../components/Toast';
@@ -18,7 +22,7 @@ import { SwipeRow } from '../components/SwipeRow';
 import { removeFavourite, selectFavourites } from '../slice';
 import { favouritesLayout } from '../theme';
 
-type Props = BottomTabScreenProps<AppTabsParamList, 'Favourites'>;
+type Props = NativeStackScreenProps<FavouritesStackParamList, 'SavedRecipes'>;
 
 const entrance = FadeInDown.duration(500)
   .easing(Easing.bezier(0.2, 0.8, 0.2, 1))
@@ -69,10 +73,7 @@ export function FavouritesScreen({ navigation }: Props) {
             index={index}
             openRowId={openRowId}
             onOpen={() =>
-              navigation.navigate('Discover', {
-                screen: 'Details',
-                params: { mealId: favourite.id },
-              })
+              navigation.navigate('Details', { mealId: favourite.id })
             }
             onRemove={() => {
               dispatch(removeFavourite(favourite.id));
@@ -97,7 +98,11 @@ export function FavouritesScreen({ navigation }: Props) {
           title="No favourites yet"
           description="Tap the heart on any recipe to keep it here."
           actionLabel="Browse recipes"
-          onAction={() => navigation.navigate('Discover', { screen: 'Home' })}
+          onAction={() =>
+            navigation
+              .getParent<BottomTabNavigationProp<AppTabsParamList>>()
+              ?.navigate('Discover', { screen: 'Home' })
+          }
           style={styles.empty}
         />
       )}
