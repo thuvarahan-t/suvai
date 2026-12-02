@@ -4,7 +4,7 @@
 
 - [x] Initialize Git and create the public `rasa-recipes` repository. (Git history)
 - [x] Generate the React Native CLI TypeScript app as Suvai. Configure strict checks, ESLint, Prettier, Jest and native libraries. (Code quality)
-- [ ] Centralize theme tokens and configure Feather icons. (UI/UX)
+- [x] Centralize theme tokens and configure Feather icons. (UI/UX)
 - [ ] Push `main` and push each completed feature group. (Git history)
 
 ## 2. Core components
@@ -61,3 +61,4 @@
 
 - 2026-12-02 — Created the local Git repository and public GitHub remote. Recorded the assignment evaluation criteria before app development.
 - 2026-12-02 — Generated the native Suvai project and configured TypeScript, Jest, linting and native dependencies.
+- 2026-12-02 — Pushed main and added the shared colour, type, spacing, size and radius tokens with Feather.
