@@ -78,3 +78,4 @@
 - 2026-12-02 — Stabilized the tab-bar renderer and made warnings fail the lint check.
 - 2026-12-02 — Announced Discover loading to screen readers and aligned the detail hero zoom with the reference.
 - 2026-12-02 — Wrote the AI disclosure and timed demo script with the corresponding source files.
+- 2026-12-02 — Fixed the Android release bundler's Zod namespace export transform while keeping the Worklets plugin last.
