@@ -66,8 +66,8 @@
 ## 15. Demo profile and regional recipes
 
 - [x] Add a sample avatar, handle, and email to the demo profile.
-- [ ] Feature Indian and Sri Lankan dishes in Discover and verify search, details, and favourites.
-- [ ] Publish and verify the signed Android update.
+- [x] Feature Indian and Sri Lankan dishes in Discover and verify search, details, and favourites.
+- [x] Publish and verify the signed Android update.
 
 ## Progress log
 
@@ -98,3 +98,4 @@
 - 2026-12-03 — Renamed the GitHub repository to `suvai`, updated the local remote and release links, and verified the APK and phone QR at the new URL.
 - 2026-12-03 — Added a fictional demo portrait, `@thuvarahan`, and `thuvarahan@example.com` to the demo profile.
 - 2026-12-03 — Featured live Indian dishes and four bundled Sri Lankan recipes in Discover and Welcome. Added coverage for featured ordering, recipe details, and Sri Lankan search.
+- 2026-12-03 — Verified the updated profile, featured Indian and Sri Lankan dishes, filtered search, and bundled photos in Details and Favourites on Android. Published the signed v1.1.0 APK and verified the QR's stable download URL.
