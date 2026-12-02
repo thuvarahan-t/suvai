@@ -66,3 +66,4 @@
 - 2026-12-02 — Added DummyJSON authentication, Zod rules, Keychain storage and schema tests.
 - 2026-12-02 — Added TheMealDB queries, response mapping, debounce and search/retry tests.
 - 2026-12-02 — Added the favourites reducer, per-account MMKV storage and reducer tests.
+- 2026-12-02 — Wired Redux and API middleware, app providers, persistence listeners and route types.
