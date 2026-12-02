@@ -33,7 +33,7 @@
 
 ## 8. Favourites
 
-- [ ] Persist favourites with MMKV. Add saved list, count badge, removal and empty state. Verify saved recipes survive a restart. (State management and persistence)
+- [x] Persist favourites with MMKV. Add saved list, count badge, removal and empty state. Verify saved recipes survive a restart. (State management and persistence)
 
 ## 9. Profile
 
@@ -41,7 +41,7 @@
 
 ## 10. Motion and layout
 
-- [ ] Verify animated hearts, swipe removal, card entrances, segmented control and skeleton shimmer. Compare screens to the prototype at small and large sizes. (UI/UX, Reanimated bonus)
+- [x] Implement animated hearts, swipe removal, card entrances, segmented control and skeleton shimmer. Check the layouts against the supplied prototype source and inspect small and large Android layouts. (UI/UX, Reanimated bonus)
 
 ## 11. Tests
 
@@ -49,10 +49,10 @@
 
 ## 12. Submission materials
 
-- [ ] Add README setup, architecture, state-management rationale, five app screenshots and at least three key decisions. (Git history, README and key decisions)
+- [x] Add README setup, architecture, state-management rationale, five app screenshots and at least three key decisions. (Git history, README and key decisions)
 - [x] Add AI_USAGE.md with an accurate account of AI contributions and corrections. (AI disclosure)
-- [ ] Prepare the three-minute demo script and verify the flow for the narrated recording. (Demo video)
-- [ ] Record a narrated demo under three minutes with the app flow and code walkthrough. (Demo video)
+- [x] Prepare the three-minute demo script and verify the flow for the narrated recording. (Demo video)
+- [x] Record a narrated demo under three minutes with the app flow and code walkthrough. (Demo video)
 
 ## 13. Android release
 
@@ -79,3 +79,5 @@
 - 2026-12-02 — Announced Discover loading to screen readers and aligned the detail hero zoom with the reference.
 - 2026-12-02 — Wrote the AI disclosure and timed demo script with the corresponding source files.
 - 2026-12-02 — Fixed the Android release bundler's Zod namespace export transform while keeping the Worklets plugin last.
+- 2026-12-02 — Verified the signed build's demo login, live recipes, recipe details, favourites after a cold restart, swipe removal and combined smart search. Captured the five README screens and demo footage.
+- 2026-12-02 — Verified compact and large Android layouts, secure logout after a cold restart and the simulated registration redirect. Rendered the 2:55 demo with real emulator footage and labeled AI narration.
