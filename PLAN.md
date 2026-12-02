@@ -9,7 +9,7 @@
 
 ## 2. Core components
 
-- [ ] Implement Button, TextField, Chip, Skeleton, EmptyState, ErrorState, Toast and ScreenHeader. (UI/UX)
+- [x] Implement Button, TextField, Chip, Skeleton, EmptyState, ErrorState, Toast and ScreenHeader. (UI/UX)
 
 ## 3. Navigation
 
@@ -62,3 +62,4 @@
 - 2026-12-02 — Created the local Git repository and public GitHub remote. Recorded the assignment evaluation criteria before app development.
 - 2026-12-02 — Generated the native Suvai project and configured TypeScript, Jest, linting and native dependencies.
 - 2026-12-02 — Pushed main and added the shared colour, type, spacing, size and radius tokens with Feather.
+- 2026-12-02 — Added shared controls, form feedback, skeleton shimmer and toast.
