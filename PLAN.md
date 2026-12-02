@@ -67,3 +67,4 @@
 - 2026-12-02 — Added TheMealDB queries, response mapping, debounce and search/retry tests.
 - 2026-12-02 — Added the favourites reducer, per-account MMKV storage and reducer tests.
 - 2026-12-02 — Wired Redux and API middleware, app providers, persistence listeners and route types.
+- 2026-12-02 — Built the Suvai welcome collage, demo sign-in and simulated registration forms.
