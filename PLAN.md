@@ -1,0 +1,63 @@
+# Suvai assignment plan
+
+## 1. Project setup and theme
+
+- [x] Initialize Git and create the public `rasa-recipes` repository. (Git history)
+- [x] Generate the React Native CLI TypeScript app as Suvai. Configure strict checks, ESLint, Prettier, Jest and native libraries. (Code quality)
+- [ ] Centralize theme tokens and configure Feather icons. (UI/UX)
+- [ ] Push `main` and push each completed feature group. (Git history)
+
+## 2. Core components
+
+- [ ] Implement Button, TextField, Chip, Skeleton, EmptyState, ErrorState, Toast and ScreenHeader. (UI/UX)
+
+## 3. Navigation
+
+- [ ] Add the separate auth stack, Discover/Favourites/Profile tabs, and a typed Discover-to-Details route with `mealId`. Restore the session before choosing a stack. (Navigation, authentication)
+
+## 4. Authentication
+
+- [ ] Match Welcome, Login and Register. Add React Hook Form, Zod, DummyJSON login and simulated registration, Keychain session storage and logout. (Authentication, UI/UX)
+
+## 5. Discover
+
+- [ ] Fetch TheMealDB recipes through RTK Query. Render cards, loading, retry, empty and pull-to-refresh states. (API integration)
+
+## 6. Smart search
+
+- [ ] Apply a 450 ms debounce, category chips, progress feedback, a clear action and a recoverable no-results state. (Twist)
+
+## 7. Details
+
+- [ ] Fetch by `mealId`. Add hero image, ingredients, method and sticky favourite action. (API integration, UI/UX)
+
+## 8. Favourites
+
+- [ ] Persist favourites with MMKV. Add saved list, count badge, removal and empty state. Verify saved recipes survive a restart. (State management and persistence)
+
+## 9. Profile
+
+- [ ] Display account details, saved-recipes shortcut and logout. (Authentication, UI/UX)
+
+## 10. Motion and layout
+
+- [ ] Verify animated hearts, swipe removal, card entrances, segmented control and skeleton shimmer. Compare screens to the prototype at small and large sizes. (UI/UX, Reanimated bonus)
+
+## 11. Tests
+
+- [ ] Add at least three meaningful Jest unit tests for validation, favourites and debounce, plus React Native Testing Library component coverage. (Code quality)
+
+## 12. Submission materials
+
+- [ ] Add README setup, architecture, state-management rationale, five app screenshots and at least three key decisions. (Git history, README and key decisions)
+- [ ] Add AI_USAGE.md with an accurate account of AI contributions and corrections. (AI disclosure)
+- [ ] Prepare the three-minute demo script and verify the flow for the narrated recording. (Demo video)
+
+## 13. Android release
+
+- [ ] Build and verify a release APK and attach it to a GitHub release. (Submission)
+
+## Progress log
+
+- 2026-12-02 — Created the local Git repository and public GitHub remote. Recorded the assignment evaluation criteria before app development.
+- 2026-12-02 — Generated the native Suvai project and configured TypeScript, Jest, linting and native dependencies.
