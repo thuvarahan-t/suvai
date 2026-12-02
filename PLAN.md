@@ -37,7 +37,7 @@
 
 ## 9. Profile
 
-- [ ] Display account details, saved-recipes shortcut and logout. (Authentication, UI/UX)
+- [x] Display account details, saved-recipes shortcut and logout. (Authentication, UI/UX)
 
 ## 10. Motion and layout
 
@@ -71,3 +71,4 @@
 - 2026-12-02 — Built Discover with live recipe cards, category chips, debounced input, retry, refresh and empty-state recovery.
 - 2026-12-02 — Built Details with ID-based requests, an ingredient and method selector, and a sticky favourite action.
 - 2026-12-02 — Added saved recipe rows, accessible removal, swipe gestures and empty-state navigation.
+- 2026-12-02 — Added the account view, favourites shortcut and secure logout.
