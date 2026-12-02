@@ -56,7 +56,7 @@
 
 ## 13. Android release
 
-- [ ] Build and verify a release APK and attach it to a GitHub release. (Submission)
+- [x] Build and verify a release APK and attach it to a GitHub release. (Submission)
 
 ## Progress log
 
@@ -81,3 +81,4 @@
 - 2026-12-02 — Fixed the Android release bundler's Zod namespace export transform while keeping the Worklets plugin last.
 - 2026-12-02 — Verified the signed build's demo login, live recipes, recipe details, favourites after a cold restart, swipe removal and combined smart search. Captured the five README screens and demo footage.
 - 2026-12-02 — Verified compact and large Android layouts, secure logout after a cold restart and the simulated registration redirect. Rendered the 2:55 demo with real emulator footage and labeled AI narration.
+- 2026-12-03 — Published the signed arm64 and x86_64 APK as GitHub release v1.0.0 and matched the uploaded file's SHA-256 to the verified local APK.
