@@ -1,4 +1,7 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import {
+  createBottomTabNavigator,
+  type BottomTabBarProps,
+} from '@react-navigation/bottom-tabs';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import {
   createNativeStackNavigator,
@@ -93,12 +96,16 @@ function FavouritesNavigator() {
   );
 }
 
+function renderTabBar(props: BottomTabBarProps) {
+  return <TabBar {...props} />;
+}
+
 function AppNavigator() {
   return (
     <Tabs.Navigator
       screenOptions={{ headerShown: false, sceneStyle: styles.scene }}
       initialRouteName="Discover"
-      tabBar={props => <TabBar {...props} />}
+      tabBar={renderTabBar}
     >
       <Tabs.Screen name="Discover" component={DiscoverNavigator} />
       <Tabs.Screen name="Favourites" component={FavouritesNavigator} />

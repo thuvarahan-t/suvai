@@ -75,3 +75,4 @@
 - 2026-12-02 — Added the account view, favourites shortcut and secure logout.
 - 2026-12-02 — Added React Native Testing Library coverage. The integrated suite includes 16 passing tests.
 - 2026-12-02 — Connected the signed-in and signed-out navigators. Both recipe entry points use the ID-only Details screen and preserve their own back stack.
+- 2026-12-02 — Stabilized the tab-bar renderer and made warnings fail the lint check.
