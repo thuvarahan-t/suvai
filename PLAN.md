@@ -45,7 +45,7 @@
 
 ## 11. Tests
 
-- [ ] Add at least three meaningful Jest unit tests for validation, favourites and debounce, plus React Native Testing Library component coverage. (Code quality)
+- [x] Add at least three meaningful Jest unit tests for validation, favourites and debounce, plus React Native Testing Library component coverage. (Code quality)
 
 ## 12. Submission materials
 
@@ -72,3 +72,4 @@
 - 2026-12-02 — Built Details with ID-based requests, an ingredient and method selector, and a sticky favourite action.
 - 2026-12-02 — Added saved recipe rows, accessible removal, swipe gestures and empty-state navigation.
 - 2026-12-02 — Added the account view, favourites shortcut and secure logout.
+- 2026-12-02 — Added React Native Testing Library coverage. The integrated suite includes 16 passing tests.
