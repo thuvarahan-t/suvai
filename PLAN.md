@@ -65,3 +65,4 @@
 - 2026-12-02 — Added shared controls, form feedback, skeleton shimmer and toast.
 - 2026-12-02 — Added DummyJSON authentication, Zod rules, Keychain storage and schema tests.
 - 2026-12-02 — Added TheMealDB queries, response mapping, debounce and search/retry tests.
+- 2026-12-02 — Added the favourites reducer, per-account MMKV storage and reducer tests.
