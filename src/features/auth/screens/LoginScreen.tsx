@@ -19,12 +19,12 @@ import {
   AuthFormFooter,
   AuthFormPage,
 } from '../components/AuthFormPage';
+import { demoCredentials } from '../demoAccount';
 import { useFormShake } from '../hooks/useFormShake';
 import { loginSchema, type LoginValues } from '../schema';
 import { setSession } from '../slice';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
-const demo = { username: 'emilys', password: 'emilyspass' };
 
 export function LoginScreen({ navigation, route }: Props) {
   const dispatch = useAppDispatch();
@@ -120,7 +120,7 @@ export function LoginScreen({ navigation, route }: Props) {
         disabled={isSubmitting}
         hitSlop={{ top: spacing[4], bottom: spacing[4] }}
         onPress={() => {
-          reset(demo);
+          reset(demoCredentials);
           setFormError('');
         }}
         style={({ pressed }) => [styles.demo, pressed && styles.pressed]}
@@ -137,7 +137,7 @@ export function LoginScreen({ navigation, route }: Props) {
           control={control}
           name="username"
           label="Username"
-          placeholder="emilys"
+          placeholder={demoCredentials.username}
           autoComplete="username"
           autoCapitalize="none"
           autoCorrect={false}

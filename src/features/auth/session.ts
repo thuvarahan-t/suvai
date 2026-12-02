@@ -5,6 +5,7 @@ import {
   setGenericPassword,
 } from 'react-native-keychain';
 import { z } from 'zod';
+import { withDemoDisplayName } from './demoAccount';
 import { authUserSchema, type AuthUser } from './schema';
 
 const service = 'com.suvai.session';
@@ -13,7 +14,10 @@ const storedSessionSchema = z.object({
   user: authUserSchema,
 });
 
-export async function saveSession(user: AuthUser, accessToken: string) {
+export async function saveSession(
+  user: AuthUser,
+  accessToken: string,
+): Promise<AuthUser> {
   const credential = await setGenericPassword(
     user.username,
     JSON.stringify({ accessToken, user }),
@@ -23,6 +27,8 @@ export async function saveSession(user: AuthUser, accessToken: string) {
   if (!credential) {
     throw new Error('Could not save the secure session');
   }
+
+  return withDemoDisplayName(user);
 }
 
 export async function restoreSession(): Promise<AuthUser | null> {
@@ -36,7 +42,7 @@ export async function restoreSession(): Promise<AuthUser | null> {
       JSON.parse(credential.password),
     );
     if (session.success) {
-      return session.data.user;
+      return withDemoDisplayName(session.data.user);
     }
   } catch {
     // Credentials written by another version may not use the current format.

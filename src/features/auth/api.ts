@@ -42,10 +42,11 @@ export const authApi = createApi({
           };
         }
 
-        const { accessToken, ...user } = parsed.data;
+        const { accessToken, ...profile } = parsed.data;
         try {
           // Store the token before returning the profile to Redux.
-          await saveSession(user, accessToken);
+          const user = await saveSession(profile, accessToken);
+          return { data: user };
         } catch {
           return {
             error: {
@@ -54,8 +55,6 @@ export const authApi = createApi({
             },
           };
         }
-
-        return { data: user };
       },
     }),
     register: builder.mutation<null, RegisterRequest>({

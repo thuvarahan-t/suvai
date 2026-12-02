@@ -58,6 +58,11 @@
 
 - [x] Build and verify a release APK and attach it to a GitHub release. (Submission)
 
+## 14. Demo update
+
+- [x] Display Thuvarahan for the demo account on new and restored sessions.
+- [ ] Publish the updated signed Android APK and verify its phone QR code.
+
 ## Progress log
 
 - 2026-12-02 — Created the local Git repository and public GitHub remote. Recorded the assignment evaluation criteria before app development.
@@ -82,3 +87,4 @@
 - 2026-12-02 — Verified the signed build's demo login, live recipes, recipe details, favourites after a cold restart, swipe removal and combined smart search. Captured the five README screens and demo footage.
 - 2026-12-02 — Verified compact and large Android layouts, secure logout after a cold restart and the simulated registration redirect. Rendered the 2:55 demo with real emulator footage and labeled AI narration.
 - 2026-12-03 — Published the signed arm64 and x86_64 APK as GitHub release v1.0.0 and matched the uploaded file's SHA-256 to the verified local APK.
+- 2026-12-03 — Updated the demo display name to Thuvarahan for fresh sign-ins and saved sessions. Added regression coverage and bumped Android to v1.0.1.
