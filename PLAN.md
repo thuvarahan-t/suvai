@@ -21,11 +21,11 @@
 
 ## 5. Discover
 
-- [ ] Fetch TheMealDB recipes through RTK Query. Render cards, loading, retry, empty and pull-to-refresh states. (API integration)
+- [x] Fetch TheMealDB recipes through RTK Query. Render cards, loading, retry, empty and pull-to-refresh states. (API integration)
 
 ## 6. Smart search
 
-- [ ] Apply a 450 ms debounce, category chips, progress feedback, a clear action and a recoverable no-results state. (Twist)
+- [x] Apply a 450 ms debounce, category chips, progress feedback, a clear action and a recoverable no-results state. (Twist)
 
 ## 7. Details
 
@@ -68,3 +68,4 @@
 - 2026-12-02 — Added the favourites reducer, per-account MMKV storage and reducer tests.
 - 2026-12-02 — Wired Redux and API middleware, app providers, persistence listeners and route types.
 - 2026-12-02 — Built the Suvai welcome collage, demo sign-in and simulated registration forms.
+- 2026-12-02 — Built Discover with live recipe cards, category chips, debounced input, retry, refresh and empty-state recovery.
