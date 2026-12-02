@@ -16,6 +16,8 @@ import type { AppTabsParamList } from '../../../app/navigation/types';
 import { Icon } from '../../../components/Icon';
 import { useToast } from '../../../components/Toast';
 import { colors, radii, sizes, spacing, typography } from '../../../theme';
+import { getUserAvatarSource } from '../../auth/avatar';
+import { isDemoAccount } from '../../auth/demoAccount';
 import { signOut } from '../../auth/session';
 import { clearSession } from '../../auth/slice';
 import { selectFavourites } from '../../favourites/slice';
@@ -52,6 +54,9 @@ export function ProfileScreen({ navigation }: Props) {
     return null;
   }
 
+  const avatarSource = getUserAvatarSource(user);
+  const demoProfile = isDemoAccount(user);
+
   return (
     <ScrollView
       style={styles.screen}
@@ -69,9 +74,10 @@ export function ProfileScreen({ navigation }: Props) {
         style={styles.identity}
       >
         <View style={styles.avatarRing}>
-          {user.image && !avatarFailed ? (
+          {avatarSource && !avatarFailed ? (
             <Image
-              source={{ uri: user.image }}
+              source={avatarSource}
+              resizeMode="cover"
               style={styles.avatar}
               onError={() => setAvatarFailed(true)}
               accessible={false}
@@ -118,8 +124,16 @@ export function ProfileScreen({ navigation }: Props) {
           <View style={styles.tile}>
             <Icon name="mail" size={sizes.iconSmall} color={colors.white} />
           </View>
-          <Text style={styles.rowLabel}>Email</Text>
-          <Text style={styles.email} numberOfLines={1}>
+          <Text style={[styles.rowLabel, demoProfile && styles.demoEmailLabel]}>
+            Email
+          </Text>
+          <Text
+            style={[
+              styles.email,
+              demoProfile ? styles.demoEmail : styles.emailLimit,
+            ]}
+            numberOfLines={demoProfile ? undefined : 1}
+          >
             {user.email}
           </Text>
         </View>
@@ -209,14 +223,16 @@ const styles = StyleSheet.create({
   },
   pressed: { backgroundColor: colors.pressedRow },
   rowLabel: { ...typography.body, flex: 1, color: colors.ink },
+  demoEmailLabel: { flex: 0, flexGrow: 1 },
   count: { ...typography.body, color: colors.tertiary },
   email: {
     ...typography.callout,
     fontWeight: '400',
     color: colors.tertiary,
-    maxWidth: sizes.profileEmail,
     flexShrink: 1,
   },
+  demoEmail: { textAlign: 'right' },
+  emailLimit: { maxWidth: sizes.profileEmail },
   tile: {
     width: sizes.profileIconTile,
     height: sizes.profileIconTile,

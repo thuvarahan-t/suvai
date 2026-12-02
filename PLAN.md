@@ -63,6 +63,12 @@
 - [x] Display Thuvarahan for the demo account on new and restored sessions.
 - [x] Publish the updated signed Android APK and verify its phone QR code.
 
+## 15. Demo profile and regional recipes
+
+- [x] Add a sample avatar, handle, and email to the demo profile.
+- [ ] Feature Indian and Sri Lankan dishes in Discover and verify search, details, and favourites.
+- [ ] Publish and verify the signed Android update.
+
 ## Progress log
 
 - 2026-12-02 — Created the local Git repository and public GitHub remote. Recorded the assignment evaluation criteria before app development.
@@ -90,3 +96,4 @@
 - 2026-12-03 — Updated the demo display name to Thuvarahan for fresh sign-ins and saved sessions. Added regression coverage and bumped Android to v1.0.1.
 - 2026-12-03 — Verified the name on the emulator after upgrading and signing in again, then published the signed Android v1.0.1 APK. Confirmed the QR decodes to the public download.
 - 2026-12-03 — Renamed the GitHub repository to `suvai`, updated the local remote and release links, and verified the APK and phone QR at the new URL.
+- 2026-12-03 — Added a fictional demo portrait, `@thuvarahan`, and `thuvarahan@example.com` to the demo profile.

@@ -23,6 +23,8 @@ const displayedDemoUser = {
   ...demoUser,
   firstName: 'Thuvarahan',
   lastName: '',
+  username: 'thuvarahan',
+  email: 'thuvarahan@example.com',
 };
 
 function mockStoredUser(user: AuthUser) {
@@ -34,7 +36,7 @@ function mockStoredUser(user: AuthUser) {
   });
 }
 
-it('presents Thuvarahan after login while storing the original account', async () => {
+it('presents the demo profile after login while storing the original account', async () => {
   jest.mocked(setGenericPassword).mockResolvedValueOnce({ service, storage });
 
   await expect(saveSession(demoUser, accessToken)).resolves.toEqual(
@@ -47,7 +49,7 @@ it('presents Thuvarahan after login while storing the original account', async (
   );
 });
 
-it('uses Thuvarahan for an existing saved demo session', async () => {
+it('presents the demo profile for an existing saved session', async () => {
   mockStoredUser(demoUser);
 
   await expect(restoreSession()).resolves.toEqual(displayedDemoUser);
