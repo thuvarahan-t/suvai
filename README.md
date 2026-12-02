@@ -2,7 +2,7 @@
 
 Suvai is a React Native recipe discovery app. Sign in with the public DummyJSON demo account, browse TheMealDB, open a recipe's ingredients and method, and save it to Favourites. The IN3210 assignment combines Food & Recipes with the Smart search twist.
 
-The signed Android APK includes `arm64-v8a` and `x86_64` builds and declares Android API 24 as its minimum. [Download the latest Suvai release](https://github.com/thuvarahan-t/rasa-recipes/releases/latest)
+The signed Android APK includes `arm64-v8a` and `x86_64` builds and declares Android API 24 as its minimum. [Download the latest Suvai release](https://github.com/thuvarahan-t/suvai/releases/latest)
 
 ## Run locally
 

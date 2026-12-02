@@ -89,3 +89,4 @@
 - 2026-12-03 — Published the signed arm64 and x86_64 APK as GitHub release v1.0.0 and matched the uploaded file's SHA-256 to the verified local APK.
 - 2026-12-03 — Updated the demo display name to Thuvarahan for fresh sign-ins and saved sessions. Added regression coverage and bumped Android to v1.0.1.
 - 2026-12-03 — Verified the name on the emulator after upgrading and signing in again, then published the signed Android v1.0.1 APK. Confirmed the QR decodes to the public download.
+- 2026-12-03 — Renamed the GitHub repository to `suvai`, updated the local remote and release links, and verified the APK and phone QR at the new URL.
