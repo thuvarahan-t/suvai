@@ -3,6 +3,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Icon } from '../../../components/Icon';
 import { colors, radii, sizes, spacing, typography } from '../../../theme';
 import { useRecipeFavourite } from '../hooks/useRecipeFavourite';
+import { getRecipeImageSource } from '../images';
 import { recipeMetadata, type RecipeSummary } from '../model';
 import {
   recipeColors,
@@ -20,6 +21,7 @@ type RecipeCardProps = {
 export function RecipeCard({ recipe, index, onOpen }: RecipeCardProps) {
   const { saved, toggle, heartStyle } = useRecipeFavourite(recipe);
   const metadata = recipeMetadata(recipe);
+  const image = getRecipeImageSource(recipe);
 
   return (
     <Animated.View
@@ -38,8 +40,8 @@ export function RecipeCard({ recipe, index, onOpen }: RecipeCardProps) {
         style={({ pressed }) => pressed && styles.cardPressed}
       >
         <View style={styles.photo}>
-          {recipe.thumbnail ? (
-            <Image style={styles.image} source={{ uri: recipe.thumbnail }} />
+          {image ? (
+            <Image style={styles.image} source={image} />
           ) : (
             <Icon
               name="image"

@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { recipesApi } from './api';
+import { sriLankanRecipeIds } from './regionalRecipes';
 
 const meal = {
   idMeal: '123',
@@ -24,6 +25,104 @@ function jsonResponse(data: unknown, status = 200) {
 }
 
 afterEach(() => jest.restoreAllMocks());
+
+test('uses the live country filter and alternates Indian and Sri Lankan feature dishes', async () => {
+  const fetch = jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+    jsonResponse({
+      meals: [
+        { ...meal, idMeal: '52785', strMeal: 'Dal fry', strCountry: 'India' },
+        {
+          ...meal,
+          idMeal: '52795',
+          strMeal: 'Chicken Handi',
+          strArea: 'India',
+        },
+      ],
+    }),
+  );
+  const store = createStore();
+  const recipes = await store
+    .dispatch(recipesApi.endpoints.getFeaturedRecipes.initiate())
+    .unwrap();
+
+  expect(recipes.slice(0, 4)).toEqual([
+    expect.objectContaining({
+      id: sriLankanRecipeIds.kottuRoti,
+      area: 'Sri Lankan',
+    }),
+    expect.objectContaining({
+      id: '52795',
+      area: 'Indian',
+      category: 'Chicken',
+    }),
+    expect.objectContaining({
+      id: sriLankanRecipeIds.dhalCurry,
+      area: 'Sri Lankan',
+    }),
+    expect.objectContaining({
+      id: '52785',
+      area: 'Indian',
+      category: 'Vegetarian',
+    }),
+  ]);
+  const request = fetch.mock.calls[0][0] as Request;
+  expect(new URL(request.url).searchParams.get('a')).toBe('India');
+  store.dispatch(recipesApi.util.resetApiState());
+});
+
+test('applies category chips and a regional alias to bundled recipes', async () => {
+  jest
+    .spyOn(globalThis, 'fetch')
+    .mockImplementation(async () => jsonResponse({ meals: null }));
+  const store = createStore();
+
+  const [vegetarian, seafood] = await Promise.all([
+    store
+      .dispatch(
+        recipesApi.endpoints.searchRecipes.initiate({
+          query: 'paRIPPU',
+          category: 'Vegetarian',
+        }),
+      )
+      .unwrap(),
+    store
+      .dispatch(
+        recipesApi.endpoints.searchRecipes.initiate({
+          query: 'parippu',
+          category: 'Seafood',
+        }),
+      )
+      .unwrap(),
+  ]);
+
+  expect(vegetarian.map(recipe => recipe.id)).toEqual([
+    sriLankanRecipeIds.dhalCurry,
+  ]);
+  expect(seafood).toEqual([]);
+  store.dispatch(recipesApi.util.resetApiState());
+});
+
+test('opens a bundled recipe by ID without an API request', async () => {
+  const fetch = jest.spyOn(globalThis, 'fetch');
+  const store = createStore();
+  const recipe = await store
+    .dispatch(
+      recipesApi.endpoints.getRecipe.initiate(
+        sriLankanRecipeIds.fishAmbulThiyal,
+      ),
+    )
+    .unwrap();
+
+  expect(recipe).toMatchObject({
+    title: 'Fish Ambul Thiyal',
+    ingredients: expect.arrayContaining([
+      expect.objectContaining({ name: 'Dried goraka' }),
+    ]),
+    steps: expect.arrayContaining([expect.stringContaining('63°C')]),
+  });
+  expect(fetch).not.toHaveBeenCalled();
+  store.dispatch(recipesApi.util.resetApiState());
+});
 
 test('normalizes search case and intersects the name results with the selected category', async () => {
   const fetch = jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce(

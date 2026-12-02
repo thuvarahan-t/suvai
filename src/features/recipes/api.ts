@@ -8,6 +8,12 @@ import {
   type RecipeCategory,
   type RecipeSummary,
 } from './model';
+import {
+  getSriLankanRecipe,
+  prioritizeRegionalRecipes,
+  regionalDiscoverRecipes,
+  searchSriLankanRecipes,
+} from './regionalRecipes';
 
 type SearchRecipesArgs = {
   query: string;
@@ -21,11 +27,36 @@ export const recipesApi = createApi({
     timeout: 12000,
   }),
   endpoints: builder => ({
+    getFeaturedRecipes: builder.query<RecipeSummary[], void>({
+      async queryFn(_args, _api, _extraOptions, request) {
+        const indian = await request({
+          url: 'filter.php',
+          params: { a: 'India' },
+        });
+        if (indian.error) {
+          return { error: indian.error };
+        }
+
+        const meals = recipeSummaries(indian.data as MealResponse);
+        if (meals.length === 0) {
+          return {
+            error: {
+              status: 'CUSTOM_ERROR',
+              error: 'No Indian recipes returned',
+            },
+          };
+        }
+
+        return { data: regionalDiscoverRecipes(meals) };
+      },
+    }),
     searchRecipes: builder.query<RecipeSummary[], SearchRecipesArgs>({
       async queryFn(args, _api, _extraOptions, request) {
         const query = normalizeSearch(args.query);
         const { category } = args;
         const usesCategory = category !== 'All';
+        const sriLankan =
+          query || usesCategory ? searchSriLankanRecipes(query, category) : [];
 
         if (!query && usesCategory) {
           const result = await request({
@@ -36,7 +67,10 @@ export const recipesApi = createApi({
             return { error: result.error };
           }
           return {
-            data: recipeSummaries(result.data as MealResponse, category),
+            data: prioritizeRegionalRecipes(
+              sriLankan,
+              recipeSummaries(result.data as MealResponse, category),
+            ),
           };
         }
 
@@ -54,7 +88,7 @@ export const recipesApi = createApi({
             !usesCategory || recipe.category.toLowerCase() === selectedCategory,
         );
         if (!query || matches.length > 0) {
-          return { data: matches };
+          return { data: prioritizeRegionalRecipes(sriLankan, matches) };
         }
 
         // The name endpoint returns complete meals. Main-ingredient rows lack
@@ -73,7 +107,7 @@ export const recipesApi = createApi({
           usesCategory ? category : undefined,
         );
         if (!usesCategory || ingredients.length === 0) {
-          return { data: ingredients };
+          return { data: prioritizeRegionalRecipes(sriLankan, ingredients) };
         }
 
         const byCategory = await request({
@@ -90,15 +124,35 @@ export const recipesApi = createApi({
           ),
         );
         return {
-          data: ingredients.filter(recipe => categoryIds.has(recipe.id)),
+          data: prioritizeRegionalRecipes(
+            sriLankan,
+            ingredients.filter(recipe => categoryIds.has(recipe.id)),
+          ),
         };
       },
     }),
     getRecipe: builder.query<Recipe | null, string>({
-      query: mealId => ({ url: 'lookup.php', params: { i: mealId } }),
-      transformResponse: response => toRecipe(response as MealResponse),
+      async queryFn(mealId, _api, _extraOptions, request) {
+        const sriLankan = getSriLankanRecipe(mealId);
+        if (sriLankan) {
+          return { data: sriLankan };
+        }
+
+        const result = await request({
+          url: 'lookup.php',
+          params: { i: mealId },
+        });
+        if (result.error) {
+          return { error: result.error };
+        }
+        return { data: toRecipe(result.data as MealResponse) };
+      },
     }),
   }),
 });
 
-export const { useSearchRecipesQuery, useGetRecipeQuery } = recipesApi;
+export const {
+  useGetFeaturedRecipesQuery,
+  useSearchRecipesQuery,
+  useGetRecipeQuery,
+} = recipesApi;

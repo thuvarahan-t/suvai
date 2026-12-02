@@ -21,26 +21,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AuthStackParamList } from '../../../app/navigation/types';
 import { Button } from '../../../components/Button';
 import { colors, radii, spacing } from '../../../theme';
-import { useSearchRecipesQuery } from '../../recipes/api';
+import { useGetFeaturedRecipesQuery } from '../../recipes/api';
+import { getRecipeImageSource } from '../../recipes/images';
+import type { RecipeSummary } from '../../recipes/model';
+import { regionalRecipeFallback } from '../../recipes/regionalRecipes';
 import { authSize, authTypography, collageFade } from '../authTheme';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Welcome'>;
-
-const welcomeSearch = { query: '', category: 'All' } as const;
-
-// The same dishes as the reference, even when the catalogue request is slow.
-const previewBase = 'https://www.themealdb.com/images/media/meals/';
-const fallbackPhotos = [
-  '0s80wo1764374393.jpg',
-  'pb6mj11763788331.jpg',
-  'utqnjv1763598650.jpg',
-  'dqxtlh1780153831.jpg',
-  '8x0vgs1780090328.jpg',
-  'kgfh3q1763075438.jpg',
-  'xd9aj21740432378.jpg',
-  'g046bb1663960946.jpg',
-  '16zbeu1763789342.jpg',
-].map(filename => `${previewBase}${filename}/preview`);
 
 const collageColumns = [
   { positions: [0, 3, 6], start: 0, end: -60, duration: 14000 },
@@ -70,11 +57,11 @@ const actionsEntrance = contentEntrance(340);
 export function WelcomeScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
-  const { data: meals } = useSearchRecipesQuery(welcomeSearch);
-  const photos = fallbackPhotos.map((fallback, index) => {
-    const meal = meals?.[index];
-    return meal?.thumbnail ? `${meal.thumbnail}/preview` : fallback;
-  });
+  const { data: featured } = useGetFeaturedRecipesQuery();
+  const recipes =
+    featured && featured.length >= regionalRecipeFallback.length
+      ? featured
+      : regionalRecipeFallback;
 
   return (
     <View style={styles.screen}>
@@ -92,7 +79,7 @@ export function WelcomeScreen({ navigation }: Props) {
             start={column.start}
             end={column.end}
             duration={column.duration}
-            images={column.positions.map(index => photos[index])}
+            recipes={column.positions.map(index => recipes[index])}
           />
         ))}
       </Animated.View>
@@ -131,7 +118,7 @@ export function WelcomeScreen({ navigation }: Props) {
           Recipes worth cooking tonight.
         </Animated.Text>
         <Animated.Text entering={copyEntrance} style={styles.description}>
-          Browse dishes from around the world and keep the ones you love.
+          Explore recipes from India and Sri Lanka, and save your favourites.
         </Animated.Text>
         <Animated.View entering={actionsEntrance} style={styles.actions}>
           <Button
@@ -150,13 +137,13 @@ export function WelcomeScreen({ navigation }: Props) {
 }
 
 type CollageColumnProps = {
-  images: string[];
+  recipes: RecipeSummary[];
   start: number;
   end: number;
   duration: number;
 };
 
-function CollageColumn({ images, start, end, duration }: CollageColumnProps) {
+function CollageColumn({ recipes, start, end, duration }: CollageColumnProps) {
   const offset = useSharedValue(start);
 
   useEffect(() => {
@@ -176,10 +163,10 @@ function CollageColumn({ images, start, end, duration }: CollageColumnProps) {
 
   return (
     <Animated.View style={[styles.column, animatedStyle]}>
-      {images.map(uri => (
+      {recipes.map(recipe => (
         <Image
-          key={uri}
-          source={{ uri }}
+          key={recipe.id}
+          source={getRecipeImageSource(recipe, true)}
           resizeMode="cover"
           style={styles.photo}
         />

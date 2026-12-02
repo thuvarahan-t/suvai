@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Text,
   View,
+  type ImageSourcePropType,
 } from 'react-native';
 import Animated, {
   FadeInDown,
@@ -25,6 +26,7 @@ import {
   RecipeSegments,
   type RecipeSegment,
 } from '../components/RecipeSegments';
+import { getRecipeImageSource } from '../images';
 import { recipeMetadata, type Ingredient, type Recipe } from '../model';
 import {
   recipeColors,
@@ -51,7 +53,13 @@ const controlEntrance = FadeInDown.duration(recipeMotion.contentDuration)
   .easing(recipeMotion.ease)
   .delay(180);
 
-function RecipeHero({ uri, onLoad }: { uri: string; onLoad: () => void }) {
+function RecipeHero({
+  source,
+  onLoad,
+}: {
+  source: ImageSourcePropType;
+  onLoad: () => void;
+}) {
   const scale = useSharedValue<number>(recipeMotion.heroScale);
   const photoStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -66,7 +74,7 @@ function RecipeHero({ uri, onLoad }: { uri: string; onLoad: () => void }) {
 
   return (
     <Animated.Image
-      source={{ uri }}
+      source={source}
       onLoad={onLoad}
       style={[styles.heroImage, photoStyle]}
     />
@@ -88,11 +96,19 @@ function IngredientRows({ ingredients }: { ingredients: Ingredient[] }) {
           style={styles.ingredientRow}
         >
           <View style={styles.ingredientTile}>
-            <Image
-              resizeMode="contain"
-              source={{ uri: ingredient.image }}
-              style={styles.ingredientImage}
-            />
+            {ingredient.image ? (
+              <Image
+                resizeMode="contain"
+                source={{ uri: ingredient.image }}
+                style={styles.ingredientImage}
+              />
+            ) : (
+              <Icon
+                name="package"
+                size={recipeLayout.iconSmall}
+                color={colors.tertiary}
+              />
+            )}
           </View>
           <Text style={styles.ingredientName}>{ingredient.name}</Text>
           {ingredient.measure ? (
@@ -204,6 +220,7 @@ export function DetailsScreen({ route, navigation }: DetailsScreenProps) {
     isLoading,
     refetch,
   } = useGetRecipeQuery(route.params.mealId);
+  const image = recipe ? getRecipeImageSource(recipe) : undefined;
   const statusBarStyle = recipe && recipe.id === loadedHero ? 'light' : 'dark';
 
   useEffect(() => {
@@ -214,10 +231,10 @@ export function DetailsScreen({ route, navigation }: DetailsScreenProps) {
     <Animated.View entering={detailEntrance} style={styles.screen}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.hero}>
-          {recipe?.thumbnail ? (
+          {recipe && image ? (
             <RecipeHero
               key={recipe.id}
-              uri={recipe.thumbnail}
+              source={image}
               onLoad={() => setLoadedHero(recipe.id)}
             />
           ) : null}

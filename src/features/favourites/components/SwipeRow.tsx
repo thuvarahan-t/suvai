@@ -16,6 +16,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Icon } from '../../../components/Icon';
 import { colors, radii, sizes, spacing, typography } from '../../../theme';
+import { getRecipeImageSource } from '../../recipes/images';
 import type { Favourite } from '../slice';
 import { favouritesLayout } from '../theme';
 
@@ -49,7 +50,8 @@ export function SwipeRow({
   onOpen,
   onRemove,
 }: SwipeRowProps) {
-  const { id, title, thumbnail, area, category } = favourite;
+  const { id, title, area, category } = favourite;
+  const image = getRecipeImageSource(favourite);
   const offset = useSharedValue(0);
   const startingOffset = useSharedValue(0);
   const subtitle = [area, category].filter(Boolean).join(' · ');
@@ -156,7 +158,7 @@ export function SwipeRow({
             onPress={handlePress}
             style={styles.row}
           >
-            <Image source={{ uri: thumbnail }} style={styles.thumbnail} />
+            <Image source={image} style={styles.thumbnail} />
             <View style={styles.copy}>
               <Text numberOfLines={1} style={styles.title}>
                 {title}

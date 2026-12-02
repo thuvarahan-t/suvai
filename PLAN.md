@@ -97,3 +97,4 @@
 - 2026-12-03 — Verified the name on the emulator after upgrading and signing in again, then published the signed Android v1.0.1 APK. Confirmed the QR decodes to the public download.
 - 2026-12-03 — Renamed the GitHub repository to `suvai`, updated the local remote and release links, and verified the APK and phone QR at the new URL.
 - 2026-12-03 — Added a fictional demo portrait, `@thuvarahan`, and `thuvarahan@example.com` to the demo profile.
+- 2026-12-03 — Featured live Indian dishes and four bundled Sri Lankan recipes in Discover and Welcome. Added coverage for featured ordering, recipe details, and Sri Lankan search.

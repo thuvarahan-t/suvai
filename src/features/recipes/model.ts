@@ -48,6 +48,13 @@ export function normalizeSearch(query: string): string {
   return query.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
+export function ingredientImageUrl(name: string): string {
+  const imageName = encodeURIComponent(
+    normalizeSearch(name).replace(/ /g, '_'),
+  );
+  return `https://www.themealdb.com/images/ingredients/${imageName}-small.png`;
+}
+
 export function recipeSummaries(
   response: MealResponse,
   category?: string,
@@ -56,12 +63,15 @@ export function recipeSummaries(
 }
 
 function toSummary(meal: Meal, category?: string): RecipeSummary {
+  const area = meal.strArea?.trim() || meal.strCountry?.trim() || '';
+
   return {
     id: meal.idMeal,
     title: meal.strMeal.trim(),
     thumbnail: meal.strMealThumb?.trim() ?? '',
     category: meal.strCategory?.trim() || category || '',
-    area: meal.strArea?.trim() || meal.strCountry?.trim() || '',
+    area:
+      area === 'India' ? 'Indian' : area === 'Sri Lanka' ? 'Sri Lankan' : area,
   };
 }
 
@@ -76,13 +86,10 @@ export function toRecipe(response: MealResponse): Recipe | null {
   for (let index = 1; index <= 20; index += 1) {
     const name = meal[`strIngredient${index}`]?.trim();
     if (name) {
-      const imageName = encodeURIComponent(
-        name.toLowerCase().replace(/\s+/g, '_'),
-      );
       ingredients.push({
         name,
         measure: meal[`strMeasure${index}`]?.trim() ?? '',
-        image: `https://www.themealdb.com/images/ingredients/${imageName}-small.png`,
+        image: ingredientImageUrl(name),
       });
     }
   }

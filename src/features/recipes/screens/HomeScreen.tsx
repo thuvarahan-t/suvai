@@ -17,12 +17,14 @@ import type {
   AppTabsParamList,
   DiscoverStackParamList,
 } from '../../../app/navigation/types';
+import { Button } from '../../../components/Button';
 import { EmptyState } from '../../../components/EmptyState';
 import { ErrorState } from '../../../components/ErrorState';
 import { Icon } from '../../../components/Icon';
 import { Skeleton } from '../../../components/Skeleton';
 import { colors, radii, sizes, spacing, typography } from '../../../theme';
-import { useSearchRecipesQuery } from '../api';
+import { getUserAvatarSource } from '../../auth/avatar';
+import { useGetFeaturedRecipesQuery, useSearchRecipesQuery } from '../api';
 import { CategoryChips } from '../components/CategoryChips';
 import { RecipeCard } from '../components/RecipeCard';
 import { SearchBar } from '../components/SearchBar';
@@ -33,6 +35,10 @@ import {
   type RecipeSummary,
 } from '../model';
 import { recipeLayout, recipeMotion, recipeType } from '../recipeTheme';
+import {
+  regionalRecipeFallback,
+  searchSriLankanRecipes,
+} from '../regionalRecipes';
 
 type HomeScreenProps = NativeStackScreenProps<DiscoverStackParamList, 'Home'>;
 
@@ -79,21 +85,39 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<RecipeCategory>('All');
   const [refreshing, setRefreshing] = useState(false);
+  const [failedAvatarId, setFailedAvatarId] = useState<number>();
   const { top } = useSafeAreaInsets();
   const user = useAppSelector(state => state.auth.user);
+  const avatar =
+    user?.id === failedAvatarId ? undefined : getUserAvatarSource(user);
   const term = query.trim();
   const normalizedTerm = normalizeSearch(term);
   const effectiveQuery = useDebounce(normalizedTerm);
-  const search = useSearchRecipesQuery({ query: effectiveQuery, category });
+  const featuredMode = !effectiveQuery && category === 'All';
+  const featured = useGetFeaturedRecipesQuery(undefined, {
+    skip: !featuredMode,
+  });
+  const search = useSearchRecipesQuery(
+    { query: effectiveQuery, category },
+    { skip: featuredMode },
+  );
+  const recipeQuery = featuredMode ? featured : search;
   const pending = normalizedTerm !== effectiveQuery;
   const searching =
-    pending || (Boolean(term) && search.isFetching && !refreshing);
+    pending || (Boolean(term) && recipeQuery.isFetching && !refreshing);
+  const localFallback = recipeQuery.isError
+    ? featuredMode
+      ? regionalRecipeFallback
+      : searchSriLankanRecipes(effectiveQuery, category)
+    : noRecipes;
   const recipes =
-    search.currentData ?? (searching ? search.data : undefined) ?? noRecipes;
+    recipeQuery.currentData ??
+    (searching ? recipeQuery.data : undefined) ??
+    localFallback;
   const sectionTitle = term
     ? 'Results'
     : category === 'All'
-    ? 'Popular now'
+    ? 'India & Sri Lanka'
     : category;
   const resultCount = `${recipes.length} ${
     recipes.length === 1 ? 'recipe' : 'recipes'
@@ -110,7 +134,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   async function refresh() {
     setRefreshing(true);
     try {
-      await search.refetch();
+      await recipeQuery.refetch();
     } finally {
       setRefreshing(false);
     }
@@ -136,8 +160,12 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
           style={styles.avatarTarget}
         >
           <View style={styles.avatar}>
-            {user?.image ? (
-              <Image source={{ uri: user.image }} style={styles.image} />
+            {avatar ? (
+              <Image
+                source={avatar}
+                style={styles.image}
+                onError={() => setFailedAvatarId(user?.id)}
+              />
             ) : (
               <Icon
                 name="user"
@@ -155,6 +183,24 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
         onClear={() => setQuery('')}
       />
       <CategoryChips selected={category} onChange={setCategory} />
+      {recipes.length > 0 && recipeQuery.isError && !pending && (
+        <View style={styles.partialError}>
+          <Text
+            accessibilityLiveRegion="polite"
+            style={styles.partialErrorText}
+          >
+            {featuredMode
+              ? "Couldn't load the latest Indian recipes."
+              : "Couldn't load all recipes."}
+          </Text>
+          <Button
+            label="Try again"
+            onPress={() => recipeQuery.refetch()}
+            variant="secondary"
+            compact
+          />
+        </View>
+      )}
       {recipes.length > 0 && (
         <View style={styles.section}>
           <Text accessibilityRole="header" style={styles.sectionTitle}>
@@ -169,17 +215,17 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   );
 
   let emptyView;
-  if (search.isError && !pending) {
+  if (recipeQuery.isError && !pending) {
     emptyView = (
       <View style={styles.error}>
         <ErrorState
           title="Couldn't load recipes"
           description="Check your connection and try again."
-          onRetry={() => search.refetch()}
+          onRetry={() => recipeQuery.refetch()}
         />
       </View>
     );
-  } else if (search.isLoading || search.isFetching || pending) {
+  } else if (recipeQuery.isLoading || recipeQuery.isFetching || pending) {
     emptyView = <RecipeListSkeleton />;
   } else {
     emptyView = (
@@ -302,6 +348,18 @@ const styles = StyleSheet.create({
     ...typography.callout,
     color: colors.tertiary,
     fontWeight: '400',
+  },
+  partialError: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing[12],
+    marginHorizontal: sizes.screenPadding,
+    marginTop: spacing[12],
+  },
+  partialErrorText: {
+    ...typography.callout,
+    flex: 1,
+    color: colors.secondary,
   },
   item: {
     marginHorizontal: sizes.screenPadding,
