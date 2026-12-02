@@ -54,7 +54,9 @@ function RecipeListSkeleton() {
   return (
     <View
       style={styles.loading}
+      accessible
       accessibilityLabel="Loading recipes"
+      accessibilityLiveRegion="polite"
       accessibilityState={{ busy: true }}
     >
       <Skeleton style={styles.loadingHeading} />

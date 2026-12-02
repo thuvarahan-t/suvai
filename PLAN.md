@@ -76,3 +76,4 @@
 - 2026-12-02 — Added React Native Testing Library coverage. The integrated suite includes 16 passing tests.
 - 2026-12-02 — Connected the signed-in and signed-out navigators. Both recipe entry points use the ID-only Details screen and preserve their own back stack.
 - 2026-12-02 — Stabilized the tab-bar renderer and made warnings fail the lint check.
+- 2026-12-02 — Announced Discover loading to screen readers and aligned the detail hero zoom with the reference.

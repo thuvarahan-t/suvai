@@ -56,5 +56,5 @@ export const recipeMotion = {
   entranceDuration: 500,
   contentDuration: 600,
   heroDuration: 1200,
-  heroScale: 1.08,
+  heroScale: 1.12,
 } as const;
