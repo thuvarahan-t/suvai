@@ -63,3 +63,4 @@
 - 2026-12-02 — Generated the native Suvai project and configured TypeScript, Jest, linting and native dependencies.
 - 2026-12-02 — Pushed main and added the shared colour, type, spacing, size and radius tokens with Feather.
 - 2026-12-02 — Added shared controls, form feedback, skeleton shimmer and toast.
+- 2026-12-02 — Added DummyJSON authentication, Zod rules, Keychain storage and schema tests.
