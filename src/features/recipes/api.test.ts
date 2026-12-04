@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { recipesApi } from './api';
+import { recipeMetadata } from './model';
 import { sriLankanRecipeIds } from './regionalRecipes';
 
 const meal = {
@@ -196,5 +197,25 @@ test('intersects compact ingredient matches with the category list by meal ID', 
   ]);
   const request = fetch.mock.calls[1][0] as Request;
   expect(new URL(request.url).searchParams.get('i')).toBe('olive_oil');
+  store.dispatch(recipesApi.util.resetApiState());
+});
+
+test('describes compact ingredient results without fetching each recipe', async () => {
+  const fetch = jest
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(jsonResponse({ meals: null }))
+    .mockResolvedValueOnce(jsonResponse({ meals: [meal] }));
+  const store = createStore();
+  const recipes = await store
+    .dispatch(
+      recipesApi.endpoints.searchRecipes.initiate({
+        query: 'Lemon',
+        category: 'All',
+      }),
+    )
+    .unwrap();
+
+  expect(recipes.map(recipeMetadata)).toContain('With lemon');
+  expect(fetch).toHaveBeenCalledTimes(2);
   store.dispatch(recipesApi.util.resetApiState());
 });

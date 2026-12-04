@@ -107,7 +107,15 @@ export const recipesApi = createApi({
           usesCategory ? category : undefined,
         );
         if (!usesCategory || ingredients.length === 0) {
-          return { data: prioritizeRegionalRecipes(sriLankan, ingredients) };
+          return {
+            data: prioritizeRegionalRecipes(
+              sriLankan,
+              ingredients.map(recipe => ({
+                ...recipe,
+                matchedIngredient: query,
+              })),
+            ),
+          };
         }
 
         const byCategory = await request({

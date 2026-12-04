@@ -17,6 +17,7 @@ export type RecipeSummary = {
   thumbnail: string;
   category: string;
   area: string;
+  matchedIngredient?: string;
 };
 
 export type Ingredient = {
@@ -131,6 +132,11 @@ function splitParagraph(paragraph: string): string[] {
   return steps;
 }
 
-export function recipeMetadata({ area, category }: RecipeSummary): string {
-  return [area, category].filter(Boolean).join(' · ');
+export function recipeMetadata({
+  area,
+  category,
+  matchedIngredient,
+}: RecipeSummary): string {
+  const metadata = [area, category].filter(Boolean).join(' · ');
+  return metadata || (matchedIngredient ? `With ${matchedIngredient}` : '');
 }

@@ -20,7 +20,7 @@ type RecipeCardProps = {
 
 export function RecipeCard({ recipe, index, onOpen }: RecipeCardProps) {
   const { saved, toggle, heartStyle } = useRecipeFavourite(recipe);
-  const metadata = recipeMetadata(recipe);
+  const metadata = recipeMetadata(recipe) || 'Ingredients and method';
   const image = getRecipeImageSource(recipe);
 
   return (
@@ -51,7 +51,7 @@ export function RecipeCard({ recipe, index, onOpen }: RecipeCardProps) {
           )}
         </View>
         <View style={styles.caption}>
-          {metadata ? <Text style={styles.metadata}>{metadata}</Text> : null}
+          <Text style={styles.metadata}>{metadata}</Text>
           <Text style={styles.title}>{recipe.title}</Text>
         </View>
       </Pressable>
