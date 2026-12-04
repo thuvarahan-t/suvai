@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { usePreventRemove } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -12,7 +12,7 @@ import { Icon } from '../../../components/Icon';
 import { useToast } from '../../../components/Toast';
 import { colors, radii, sizes, spacing } from '../../../theme';
 import { useLoginMutation } from '../api';
-import { authSize, authTypography } from '../authTheme';
+import { authTypography } from '../authTheme';
 import { AuthField } from '../components/AuthField';
 import {
   AuthFormError,
@@ -44,13 +44,6 @@ export function LoginScreen({ navigation, route }: Props) {
   });
 
   usePreventRemove(isSubmitting, () => {});
-
-  useEffect(() => {
-    if (route.params?.registered) {
-      showToast('Account created — sign in to continue');
-      navigation.setParams({ registered: false });
-    }
-  }, [navigation, route.params?.registered, showToast]);
 
   const submitValidated = handleSubmit(
     async values => {
@@ -111,14 +104,18 @@ export function LoginScreen({ navigation, route }: Props) {
   return (
     <AuthFormPage
       title="Welcome back"
-      subtitle="Sign in to continue to Suvai."
+      subtitle={
+        route.params?.registered
+          ? 'Practice registration complete. Use the demo account to sign in.'
+          : 'Sign in to continue to Suvai.'
+      }
       onBack={goBack}
       backDisabled={isSubmitting}
     >
       <Pressable
+        accessibilityLabel="Use demo account"
         accessibilityRole="button"
         disabled={isSubmitting}
-        hitSlop={{ top: spacing[4], bottom: spacing[4] }}
         onPress={() => {
           reset(demoCredentials);
           setFormError('');
@@ -177,7 +174,7 @@ export function LoginScreen({ navigation, route }: Props) {
 
 const styles = StyleSheet.create({
   demo: {
-    height: authSize.demoHeight,
+    minHeight: sizes.touch,
     borderRadius: radii.pill,
     marginTop: spacing[22],
     paddingHorizontal: spacing[14],

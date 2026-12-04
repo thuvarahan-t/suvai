@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -29,6 +29,7 @@ export function RegisterScreen({ navigation }: Props) {
   const [register] = useRegisterMutation();
   const { animatedStyle, shake } = useFormShake();
   const [formError, setFormError] = useState('');
+  const submitInProgress = useRef(false);
   const {
     control,
     handleSubmit,
@@ -44,7 +45,7 @@ export function RegisterScreen({ navigation }: Props) {
   });
   const password = useWatch({ control, name: 'password' });
 
-  const submit = handleSubmit(
+  const submitValidated = handleSubmit(
     async ({ firstName, email, password: enteredPassword }) => {
       Keyboard.dismiss();
       setFormError('');
@@ -55,9 +56,11 @@ export function RegisterScreen({ navigation }: Props) {
           email,
           password: enteredPassword,
         }).unwrap();
-        navigation.replace('Login', { registered: true });
+        if (navigation.isFocused()) {
+          navigation.replace('Login', { registered: true });
+        }
       } catch {
-        setFormError('Couldn’t create your account — try again');
+        setFormError('Could not submit the practice registration. Try again.');
       }
     },
     () => {
@@ -66,19 +69,33 @@ export function RegisterScreen({ navigation }: Props) {
     },
   );
 
+  async function submit() {
+    if (submitInProgress.current) {
+      return;
+    }
+
+    submitInProgress.current = true;
+    try {
+      await submitValidated();
+    } finally {
+      submitInProgress.current = false;
+    }
+  }
+
   return (
     <AuthFormPage
       title="Create account"
-      subtitle="It takes less than a minute."
+      subtitle="This is a practice registration. Enter sample details, then use the demo account to sign in."
       onBack={navigation.popToTop}
+      backDisabled={isSubmitting}
     >
       <Animated.View style={[styles.fields, animatedStyle]}>
         <AuthField
           control={control}
           name="firstName"
           label="First name"
-          placeholder="Your name"
-          autoComplete="given-name"
+          placeholder="Sample name"
+          autoComplete="off"
           autoCapitalize="words"
           editable={!isSubmitting}
         />
@@ -87,7 +104,7 @@ export function RegisterScreen({ navigation }: Props) {
           name="email"
           label="Email"
           placeholder="name@example.com"
-          autoComplete="email"
+          autoComplete="off"
           autoCapitalize="none"
           autoCorrect={false}
           keyboardType="email-address"
@@ -99,7 +116,7 @@ export function RegisterScreen({ navigation }: Props) {
             name="password"
             label="Password"
             placeholder="Create a password"
-            autoComplete="new-password"
+            autoComplete="off"
             autoCapitalize="none"
             autoCorrect={false}
             secureTextEntry
@@ -122,21 +139,21 @@ export function RegisterScreen({ navigation }: Props) {
           name="confirmPassword"
           label="Confirm password"
           placeholder="Repeat password"
-          autoComplete="new-password"
+          autoComplete="off"
           autoCapitalize="none"
           autoCorrect={false}
           secureTextEntry
           showPasswordToggle={false}
           editable={!isSubmitting}
           returnKeyType="go"
-          onSubmitEditing={() => submit()}
+          onSubmitEditing={submit}
         />
       </Animated.View>
       {formError ? <AuthFormError message={formError} /> : null}
       <View style={styles.submit}>
         <Button
-          label={isSubmitting ? 'Creating…' : 'Create account'}
-          onPress={() => submit()}
+          label={isSubmitting ? 'Submitting…' : 'Submit sample details'}
+          onPress={submit}
           loading={isSubmitting}
         />
       </View>
@@ -144,6 +161,7 @@ export function RegisterScreen({ navigation }: Props) {
         question="Already have an account?"
         label="Sign in"
         onPress={() => navigation.replace('Login')}
+        disabled={isSubmitting}
       />
     </AuthFormPage>
   );

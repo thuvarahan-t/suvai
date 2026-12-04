@@ -3,7 +3,6 @@ import { colors, typography } from '../../theme';
 
 export const authSize = {
   touch: 44,
-  demoHeight: 40,
   ruleIcon: 14,
   collageHeight: 560,
   photoHeight: 170,
