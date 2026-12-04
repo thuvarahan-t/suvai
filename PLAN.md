@@ -52,7 +52,8 @@
 - [x] Add README setup, architecture, state-management rationale, five app screenshots and at least three key decisions. (Git history, README and key decisions)
 - [x] Add AI_USAGE.md with an accurate account of AI contributions and corrections. (AI disclosure)
 - [x] Prepare the three-minute demo script and verify the flow for the narrated recording. (Demo video)
-- [x] Record a narrated demo under three minutes with the app flow and code walkthrough. (Demo video)
+- [x] Verify the app flow and technical walkthrough in a narrated rehearsal under three minutes. (Demo video)
+- [ ] Record the final submission walkthrough in the project owner's voice. (Demo video)
 
 ## 13. Android release
 
@@ -99,3 +100,4 @@
 - 2026-12-03 — Added a fictional demo portrait, `@thuvarahan`, and `thuvarahan@example.com` to the demo profile.
 - 2026-12-03 — Featured live Indian dishes and four bundled Sri Lankan recipes in Discover and Welcome. Added coverage for featured ordering, recipe details, and Sri Lankan search.
 - 2026-12-03 — Verified the updated profile, featured Indian and Sri Lankan dishes, filtered search, and bundled photos in Details and Favourites on Android. Published the signed v1.1.0 APK and verified the QR's stable download URL.
+- 2026-12-04 — Clarified practice registration, added ingredient-search captions, and tested favourites across account switches. All 25 Jest tests passed. Built and signed Android v1.1.1 and updated the submission notes and walkthrough script.

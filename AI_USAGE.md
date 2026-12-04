@@ -1,14 +1,17 @@
 # AI usage
 
-OpenAI Codex assisted with the React Native starter project, the native dependency configuration, the screens, state and storage, automated tests, and submission documentation. It used the supplied design prototype to match the app's copy, layout and interaction states. The prototype used the working name Rasa. The user directed that the delivered app be named **Suvai**, and the displayed name, native project, launcher icon and authentication copy were updated to use it. The GitHub repository was later renamed to `suvai`.
+OpenAI Codex assisted with the React Native starter project, the native dependency configuration, the screens, state and storage, automated tests, and submission documentation. It used the supplied design prototype as a reference for layout and interactions.
 
-The first generated install attempt used npm's cached package information. It incorrectly reported that the React Native Jest preset version did not exist. The project setup was corrected after checking the npm registry and retrying with fresh metadata, so the lockfile uses the matching React Native and Jest packages.
+## Reviewed changes
 
-The first production build also exposed a Zod namespace export that the Metro pipeline could not transform. Codex added the namespace transform to Babel and kept the Worklets plugin last. The release build then passed with the same Zod validation code.
+- **Project name.** The design handoff used Rasa as a working name. The project owner instructed Codex to use **Suvai** as the final app name. The native project, launcher, sign-in screens and GitHub repository were updated to show the same name throughout the submission.
+- **React Native test dependencies.** The first generated install used stale npm metadata and reported that the Jest preset version was missing. Codex checked the registry, retried with fresh metadata and used the matching React Native and Jest versions in the lockfile.
+- **Android release bundling.** The first release build exposed a Zod namespace export that Metro could not transform. Codex added Babel's namespace transform, kept the Worklets plugin last, and verified that the next release build passed with the same validation rules.
+- **Registration feedback.** The earlier generated screens described a DummyJSON simulation as account creation. The current screens explain the simulation and guide the user to the working demo login. This makes the result of submitting the form clear.
 
-Codex also assembled the demo from the signed app running on an Android emulator and excerpts of the actual source and test output. Its synthetic Windows narration is labeled throughout the video. The script in `docs/DEMO_SCRIPT.md` gives the assignment owner the corresponding app steps and source files for a personal walkthrough.
+## Demo preparation
 
-The assignment owner should add their own implementation review or correction here after reviewing the source and preparing the narrated code walkthrough.
+Codex assembled an earlier rehearsal video from Android emulator footage, source excerpts and test output. Its synthetic narration was labeled. Codex also prepared the [demo script](docs/DEMO_SCRIPT.md) with the app steps and relevant files for the owner's final walkthrough.
 
 ## Demo images
 
