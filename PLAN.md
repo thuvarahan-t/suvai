@@ -101,3 +101,4 @@
 - 2026-12-03 — Featured live Indian dishes and four bundled Sri Lankan recipes in Discover and Welcome. Added coverage for featured ordering, recipe details, and Sri Lankan search.
 - 2026-12-03 — Verified the updated profile, featured Indian and Sri Lankan dishes, filtered search, and bundled photos in Details and Favourites on Android. Published the signed v1.1.0 APK and verified the QR's stable download URL.
 - 2026-12-04 — Clarified practice registration, added ingredient-search captions, and tested favourites across account switches. All 25 Jest tests passed. Built and signed Android v1.1.1 and updated the submission notes and walkthrough script.
+- 2026-12-04 — Verified demo sign-in, live recipe details, favourites after a cold restart, combined search and empty-state recovery on the signed v1.1.1 APK. Updated the submission screenshots.

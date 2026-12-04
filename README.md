@@ -21,7 +21,7 @@ Use `npx tsc --noEmit`, `npm run lint` and `npm test` to verify changes. Run `np
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/login.png" alt="Suvai login with the demo account button" width="155"> | <img src="docs/screenshots/home.png" alt="Discover recipes with search and category chips" width="155"> | <img src="docs/screenshots/details.png" alt="Recipe details with the Ingredients and Method tabs" width="155"> | <img src="docs/screenshots/favourites.png" alt="Favourites with a saved recipe and swipe hint" width="155"> | <img src="docs/screenshots/search.png" alt="Search results for the selected category and keyword" width="155"> |
 
-The screenshots come from the signed Android 1.0.0 build. The Discover layout was also checked at a compact 375 × 667 dp viewport. [Compact Discover screenshot](docs/screenshots/home-small.png)
+The screenshots come from the signed Android 1.1.1 build. Discover was also checked at a compact 360 × 640 dp viewport. [Compact Discover screenshot](docs/screenshots/home-small.png) · [Smart search empty state](docs/screenshots/search-empty.png)
 
 ## Architecture
 
